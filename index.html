@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake Digital</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Particles background -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Screens -->
+  <div class="screen" id="screen-menu">
+    <div class="logo">
+      <span class="logo-snake">🐍</span>
+      <h1>SNAKE<span class="accent">DIGITAL</span></h1>
+      <p class="tagline">Classic reborn. Slither to survive.</p>
+    </div>
+
+    <div class="menu-card">
+      <div class="difficulty-label">DIFFICULTY</div>
+      <div class="difficulty-row">
+        <button class="diff-btn active" data-diff="easy">EASY</button>
+        <button class="diff-btn" data-diff="normal">NORMAL</button>
+        <button class="diff-btn" data-diff="hard">HARD</button>
+        <button class="diff-btn" data-diff="insane">INSANE</button>
+      </div>
+      <button class="btn-play" id="btn-play">▶ PLAY</button>
+    </div>
+
+    <div class="highscore-display">
+      BEST SCORE: <span id="menu-best">0</span>
+    </div>
+
+    <div class="controls-hint">
+      <span>↑ ↓ ← →</span> or <span>W A S D</span> to move &nbsp;|&nbsp;
+      <span>P</span> to pause
+    </div>
+  </div>
+
+  <div class="screen hidden" id="screen-game">
+    <div class="hud">
+      <div class="hud-block">
+        <div class="hud-label">SCORE</div>
+        <div class="hud-value" id="hud-score">0</div>
+      </div>
+      <div class="hud-block hud-center">
+        <div class="hud-label" id="hud-diff-label">NORMAL</div>
+        <div class="hud-pause-hint">P = PAUSE</div>
+      </div>
+      <div class="hud-block">
+        <div class="hud-label">BEST</div>
+        <div class="hud-value" id="hud-best">0</div>
+      </div>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas"></canvas>
+      <div class="overlay hidden" id="overlay-pause">
+        <div class="overlay-box">
+          <div class="overlay-title">⏸ PAUSED</div>
+          <button class="btn-overlay" id="btn-resume">RESUME</button>
+          <button class="btn-overlay btn-secondary" id="btn-menu-from-pause">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile controls -->
+    <div class="mobile-controls">
+      <button class="mc-btn" id="mc-up">▲</button>
+      <div class="mc-row">
+        <button class="mc-btn" id="mc-left">◀</button>
+        <button class="mc-btn" id="mc-down">▼</button>
+        <button class="mc-btn" id="mc-right">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen hidden" id="screen-over">
+    <div class="gameover-box">
+      <div class="gameover-emoji" id="over-emoji">💀</div>
+      <h2 class="gameover-title">GAME OVER</h2>
+      <div class="gameover-score">
+        <span class="go-label">SCORE</span>
+        <span class="go-val" id="over-score">0</span>
+      </div>
+      <div class="gameover-best">
+        <span class="go-label">BEST</span>
+        <span class="go-val" id="over-best">0</span>
+      </div>
+      <div class="new-record hidden" id="new-record">🏆 NEW RECORD!</div>
+      <button class="btn-play" id="btn-restart">↺ PLAY AGAIN</button>
+      <button class="btn-play btn-secondary" id="btn-menu-from-over">MAIN MENU</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
